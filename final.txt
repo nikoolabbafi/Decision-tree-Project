@@ -1,0 +1,163 @@
+2 .چرا با تابع پردیکت خودم که میزدم هر مقداری می دادم عدد تغییر  نمی کرد و 
+حتی درصد تست بیشتر بود مثلا 85.43 ترین و 85.45 تست بود
+ و با جیپیت اوکی می داد و عدد ها تغییر می کردن حداقل
+
+1 . همین کدی  جیپیت داده برای پردیکت  با همین ببینم چی کار کنم  که دقت بالا 90 بشه
+یکی هرس رو برم /
+
+3. یکی هم اگر  خالی بود توی درخت درست کردن که یه بار تغییر دادی همونو میگم******
+4.بازه بندی که توی کلین دیتا کردم*******
+
+---------------------------------------------------------------------------
+
+1. best params =(max_Depth =5,min_Samples= 2, min_Leaf =3) 
+param_grid = {
+        "max_Depth": [3, 5, 7],
+        "min_Samples": [2, 5, 10],
+        "min_Leaf": [1, 3, 5],
+    }
+
+Train Accuracy: 85.77%
+Test Accuracy: 85.64%
+
+
+2. best params =(5, 1, 2) 
+param_grid = {
+        "max_Depth": [1, 2, 3, 4, 5],
+        "min_Samples": [1,2, 3],
+        "min_Leaf": [1, 2, 3],
+    }
+
+Train Accuracy: 85.84% 
+Test Accuracy: 85.71%
+
+3. دستی  خودم دادم
+
+best_tree = DecisionTree(
+    mode="gain",
+    max_Depth=10,
+    min_Samples=1,
+    min_Leaf=1
+)
+
+Train Accuracy: 86.59%
+Test Accuracy: 85.16%
+
+
+بعد متوجه شدم که یه اشتباه فاجعه کرده بودم
+ و این بود که توی کلین کردن دیتا یه شهر چند بار تکرار شده بود .
+ اینو درست کردم و اوضاع منطقی شد چون قبلش وقتی با اون دیتای غلط ولیدیشن و پس هرس میزدم  دقت تست کمتر میشد!! 
+ ولی بعدش که درست کردم دقت ها به این ضورت شد:
+
+4. دستی خودم دادم
+best_tree = DecisionTree(
+    mode="gini",
+    max_Depth=11,
+    min_Samples=1,
+    min_Leaf=1
+)
+
+Train Accuracy: 95.20% 
+Test Accuracy: 86.78%
+
+5. دستی خودم دادم
+best_tree = DecisionTree(
+    mode="gain",
+    max_Depth=11,
+    min_Samples=1,
+    min_Leaf=1
+)
+
+Train Accuracy: 96.11% 
+Test Accuracy: 86.51%
+
+
+6. (train , test  )الگوریتم تیون رو صدا زدم 
+** Best Params: max_depth=4, min_samples=3, min_leaf=1 , mode = gini → Best Test Accuracy=88.62%
+** Final best_params before return: (4, 3, 1, 'gini')
+
+Train Accuracy: 90.01% 
+Test Accuracy: 88.62%
+
+
+کد قبلی تیون
+
+Train acc before pruning: 90.01%
+Test acc before pruning: 88.62%
+
+Train acc after pruning: 90.01%
+Test acc after pruning: 88.72%
+
+7.(train , test , val )الگوریتم تیون رو روی صدا زدم
+زیاد جالب نبود نتایج
+
+
+8. اومدم nknown هایی که توی تارگت بودو حذف کردم
+و اتفاق بی نظیر این بوددد
+اینجا پس هرس هم نکردم 
+
+**Best Params: max_depth=10, min_samples=3, min_leaf=3 , mode = gain → Best Test Accuracy=90.07%
+
+Train Accuracy: 90.21% 
+Test Accuracy: 90.07%
+
+
+9. اینجا با ترین و ولیدیشن تیون کردم پارامتر ها رو
+و بعدش دوباره اون ولیدیشنو برگردونم به ترین و دقت تست و ترین و حساب کردم
+** Best Params: max_depth=6, min_samples=3, min_leaf=2 , mode = gain → Best Val Accuracy=89.80%
+
+Train Accuracy: 90.38% 
+Test Accuracy: 90.00%
+
+9-2 توی predict _sample اومدم 
+return  1 گذاشتم چون توس تارگت هام 1  ها بیشتر بودن 
+دوباره تست کردم : 
+کمتر شد ولی 
+جالب نبود
+max_depth=10, min_samples=3, min_leaf=3 , mode = gain
+Train Accuracy: 90.21%
+Test Accuracy: 90.05%
+
+
+10. دستی خودم این عدد ها رو  دادم 
+best_tree = DecisionTree(
+    mode="gain",
+    max_Depth=10,
+    min_Samples=3,
+    min_Leaf=3
+)
+
+# هر کدوم جدا جدا دقتو حساب کردم
+Train Accuracy: 90.20%
+Val Accuracy: 90.26%
+Test Accuracy: 90.07%
+
+# اون ئلیدیشنو به ترین اضافه کردم و کل ترین و تست دقت گرفتم 
+Train2 Accuracy: 90.21%
+Test2 Accuracy: 90.07%
+
+
+11. best_tree = DecisionTree(
+    mode="gain",
+    max_Depth=12,#7
+    min_Samples=10, #10
+    min_Leaf=7
+)
+
+
+Train Accuracy: 90.13%
+Test Accuracy: 90.10%
+
+
+12.** Best Params: max_depth=10, min_samples=6, min_leaf=4 , mode = gain → Best Test Accuracy=90.10%
+
+
+13. **Best Params: max_depth=11, min_samples=6, min_leaf=4 , mode = gain → Best Test Accuracy=90.10%
+
+
+
+
+
+
+
+
